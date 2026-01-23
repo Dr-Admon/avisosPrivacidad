@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Aviso de Privacidad de la aplicación AppStat Análisis Estadístico (Enero 2026). No recaba datos personales." />
+  <title>Aviso de Privacidad | AppStat Análisis Estadístico</title>
+
+  <style>
+    :root{
+      --bg: #0b1020;
+      --card: rgba(255,255,255,.08);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --line: rgba(255,255,255,.14);
+      --accent: #7dd3fc;
+      --accent2: #a78bfa;
+      --good: #34d399;
+      --warn: #fbbf24;
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius: 20px;
+      --maxw: 980px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg: #f6f7fb;
+        --card: rgba(0,0,0,.04);
+        --text: rgba(0,0,0,.88);
+        --muted: rgba(0,0,0,.62);
+        --line: rgba(0,0,0,.10);
+        --shadow: 0 20px 60px rgba(15, 23, 42, .15);
+      }
+    }
+
+    *{ box-sizing: border-box; }
+    body{
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 15% 10%, rgba(125,211,252,.20), transparent 60%),
+        radial-gradient(1000px 500px at 85% 20%, rgba(167,139,250,.18), transparent 55%),
+        radial-gradient(900px 500px at 55% 95%, rgba(52,211,153,.10), transparent 60%),
+        var(--bg);
+      line-height: 1.55;
+    }
+
+    a{ color: var(--accent); text-decoration: none; }
+    a:hover{ text-decoration: underline; }
+
+    .wrap{
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 28px 18px 60px;
+    }
+
+    header{
+      padding: 18px 0 10px;
+    }
+
+    .hero{
+      display: grid;
+      gap: 14px;
+      padding: 22px 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(125,211,252,.12), rgba(167,139,250,.10));
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero:before{
+      content:"";
+      position:absolute;
+      inset:-60px -60px auto auto;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle at 30% 30%, rgba(125,211,252,.35), transparent 60%);
+      filter: blur(2px);
+      transform: rotate(15deg);
+      pointer-events: none;
+    }
+
+    .badge{
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      width: fit-content;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .dot{
+      width: 10px; height: 10px;
+      border-radius: 999px;
+      background: var(--good);
+      box-shadow: 0 0 0 6px rgba(52,211,153,.12);
+    }
+
+    h1{
+      margin: 0;
+      font-size: clamp(26px, 3vw, 34px);
+      letter-spacing: -0.02em;
+    }
+
+    .sub{
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .meta{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .pill{
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.05);
+    }
+
+    main{
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .card{
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.06);
+      box-shadow: 0 10px 30px rgba(0,0,0,.15);
+      overflow: hidden;
+    }
+
+    .card .inner{
+      padding: 18px 18px;
+    }
+
+    h2{
+      margin: 0 0 8px;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+
+    .hint{
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .divider{
+      height: 1px;
+      background: var(--line);
+      margin: 14px 0;
+    }
+
+    .callout{
+      border: 1px dashed var(--line);
+      border-radius: 16px;
+      padding: 14px 14px;
+      background: rgba(255,255,255,.05);
+    }
+
+    ul{
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--text);
+    }
+
+    li{ margin: 6px 0; }
+
+    .grid2{
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 860px){
+      main{ grid-template-columns: 1.2fr .8fr; align-items: start; }
+      .grid2{ grid-template-columns: 1fr 1fr; }
+      .sticky{ position: sticky; top: 16px; }
+    }
+
+    .toc a{
+      display: block;
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .toc a:hover{
+      color: var(--text);
+      border-color: var(--line);
+      background: rgba(255,255,255,.05);
+      text-decoration: none;
+    }
+
+    .mini{
+      font-size: 12px;
+      color: var(--muted);
+      margin: 10px 0 0;
+    }
+
+    .email{
+      font-family: var(--mono);
+      font-size: 14px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,.12);
+      width: fit-content;
+    }
+
+    footer{
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .tag{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .shield{
+      width: 16px; height: 16px;
+      display: inline-block;
+      border-radius: 4px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 8px 18px rgba(125,211,252,.18);
+    }
+
+    .note{
+      font-size: 13px;
+      color: var(--muted);
+      margin: 8px 0 0;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <section class="hero" aria-labelledby="titulo">
+        <div class="badge">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Esta app funciona localmente y no recopila datos personales</span>
+        </div>
+
+        <h1 id="titulo">Aviso de Privacidad</h1>
+        <p class="sub"><strong>Aplicación:</strong> AppStat Análisis Estadístico</p>
+
+        <div class="meta">
+          <span class="pill"><strong>Última actualización:</strong> Enero 2026</span>
+          <span class="pill">Idioma: Español</span>
+          <span class="pill">Ámbito: App móvil</span>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <!-- Columna principal -->
+      <section class="card" role="region" aria-label="Contenido del aviso">
+        <div class="inner">
+          <div class="tag"><span class="shield" aria-hidden="true"></span>Resumen rápido</div>
+          <p class="note">
+            AppStat Análisis Estadístico <strong>no</strong> solicita, recaba ni almacena datos personales. El uso y los resultados
+            de la app permanecen en tu dispositivo.
+          </p>
+
+          <div class="divider"></div>
+
+          <section id="responsable">
+            <h2>1. Responsable de la aplicación</h2>
+            <p class="hint">
+              La aplicación <strong>AppStat Análisis Estadístico</strong> es desarrollada y administrada por
+              <strong>Instituto de Investigación y Desarrollo de la Enseñanza y el Aprendizaje en Línea</strong>,
+              quien funge como responsable para efectos informativos de este aviso.
+            </p>
+          </section>
+
+          <div class="divider"></div>
+
+          <section id="datos">
+            <h2>2. Datos personales que se recaban</h2>
+            <p class="hint">
+              <strong>AppStat Análisis Estadístico no recaba, no solicita ni almacena datos personales de ningún tipo.</strong>
+            </p>
+
+            <div class="callout" role="note" aria-label="Lista de datos que NO se recopilan">
+              <p class="hint" style="margin:0;">
+                En particular, la aplicación <strong>NO</strong> recopila:
+              </p>
+              <ul>
+                <li>Nombre</li>
+                <li>Correo electrónico</li>
+                <li>Número telefónico</li>
+                <li>Ubicación</li>
+                <li>Identificadores del dispositivo</li>
+                <li>Información académica personal</li>
+                <li>Datos sensibles</li>
+              </ul>
+            </div>
+          </section>
+
+          <div class="divider"></div>
+
+          <section id="funcionamiento">
+            <h2>3. Funcionamiento de la aplicación</h2>
+            <p class="hint">
+              La aplicación funciona de manera completamente local en el dispositivo del usuario.
+              Toda la información generada durante el uso de la aplicación permanece únicamente en el dispositivo,
+              sin ser transmitida, compartida o almacenada en servidores externos.
+            </p>
+          </section>
+
+          <div class="divider"></div>
+
+          <section id="permisos">
+            <h2>4. Uso de permisos del dispositivo</h2>
+            <p class="hint">
+              La aplicación no solicita permisos especiales del dispositivo que impliquen acceso a información personal,
+              tales como contactos, ubicación, cámara o micrófono.
+            </p>
+          </section>
+
+          <div class="divider"></div>
+
+          <section id="transferencia">
+            <h2>5. Transferencia de información</h2>
+            <p class="hint">
+              No existe transferencia de datos personales, ya que la aplicación no recaba ningún tipo de información del usuario.
+            </p>
+          </section>
+
+          <div class="divider"></div>
+
+          <section id="cambios">
+            <h2>6. Cambios al aviso de privacidad</h2>
+            <p class="hint">
+              En caso de que la aplicación sea modificada para recabar datos personales en futuras versiones, este aviso de
+              privacidad será actualizado y puesto a disposición del público antes de que dichos cambios entren en vigor.
+            </p>
+          </section>
+
+          <div class="divider"></div>
+
+          <section id="contacto">
+            <h2>7. Contacto</h2>
+            <p class="hint">Para cualquier duda relacionada con este aviso de privacidad, puedes contactar a:</p>
+            <p class="email"><a href="mailto:admon@e40ideal.org">admon@e40ideal.org</a></p>
+          </section>
+        </div>
+      </section>
+
+      <!-- Columna lateral -->
+      <aside class="card sticky" aria-label="Navegación y notas">
+        <div class="inner">
+          <h2>Secciones</h2>
+          <nav class="toc" aria-label="Tabla de contenidos">
+            <a href="#responsable">1. Responsable</a>
+            <a href="#datos">2. Datos que se recaban</a>
+            <a href="#funcionamiento">3. Funcionamiento local</a>
+            <a href="#permisos">4. Permisos</a>
+            <a href="#transferencia">5. Transferencia</a>
+            <a href="#cambios">6. Cambios al aviso</a>
+            <a href="#contacto">7. Contacto</a>
+          </nav>
+
+          <div class="divider"></div>
+
+          <div class="grid2">
+            <div class="callout">
+              <h2 style="margin:0 0 6px; font-size: 16px;">💡 Tip para Google Play</h2>
+              <p class="hint" style="margin:0;">
+                En <em>Data Safety</em>, declara que la app <strong>no recopila datos</strong> y que
+                funciona <strong>localmente</strong>.
+              </p>
+            </div>
+
+            <div class="callout">
+              <h2 style="margin:0 0 6px; font-size: 16px;">🔒 Transparencia</h2>
+              <p class="hint" style="margin:0;">
+                Si en el futuro se agregan cuentas, analíticas o nube, este aviso deberá actualizarse.
+              </p>
+            </div>
+          </div>
+
+          <p class="mini">
+            Nota: Este aviso está diseñado para ser publicado como página pública (por ejemplo, GitHub Pages) y enlazarse desde la ficha
+            de la aplicación en Google Play.
+          </p>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      © <span id="year"></span> Instituto de Investigación y Desarrollo de la Enseñanza y el Aprendizaje en Línea · Aviso de Privacidad
+    </footer>
+  </div>
+
+  <script>
+    // Año automático en el pie de página
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
